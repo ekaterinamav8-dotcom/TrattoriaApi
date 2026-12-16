@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="TrattoriaApi/TrattoriaApi.csproj" />
+  <Project Path="TrattoriaMaui/TrattoriaMaui.csproj" Id="76a946b5-afa0-47e6-9ad2-1d7490aa76a7" />
+</Solution>

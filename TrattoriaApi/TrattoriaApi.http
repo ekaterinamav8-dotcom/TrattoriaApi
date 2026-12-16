@@ -1,0 +1,6 @@
+@TrattoriaApi_HostAddress = http://localhost:5044
+
+GET {{TrattoriaApi_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

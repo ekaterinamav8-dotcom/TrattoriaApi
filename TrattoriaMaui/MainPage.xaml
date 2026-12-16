@@ -1,0 +1,25 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="TrattoriaMaui.MainPage"
+             Title="Меню ресторана">
+    <Grid RowDefinitions="Auto,*">
+
+       
+        <HorizontalStackLayout Grid.Row="0" Padding="10" Spacing="10">
+            <Button Text="Меню" Clicked="OnMenuClick" />
+            <Button Text="Гости" Clicked="OnGuestsClick" />
+            <Button Text="Заказы" Clicked="OnOrdersClick" />
+        </HorizontalStackLayout>
+
+        
+        <RefreshView Grid.Row="1" x:Name="RefreshViewMenu" Refreshing="OnRefreshMenu">
+            <ScrollView>
+                <VerticalStackLayout Padding="10" Spacing="15" x:Name="MenuContainer">
+                    <ActivityIndicator x:Name="LoadingMenu" IsRunning="True" IsVisible="True" />
+                </VerticalStackLayout>
+            </ScrollView>
+        </RefreshView>
+
+    </Grid>
+</ContentPage>
