@@ -3,7 +3,7 @@
 using System;
 using System.Collections.Generic;
 
-namespace TrattoriaApi.Models.Models;
+namespace TrattoriaApi.Models;
 
 public partial class Guest
 {

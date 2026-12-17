@@ -1,8 +1,12 @@
+using Microsoft.AspNetCore.Identity;
 using Microsoft.EntityFrameworkCore;
-using TrattoriaApi.Models.Models;
 using TrattoriaApi.Data;
+using TrattoriaApi.Models;
 
 var builder = WebApplication.CreateBuilder(args);
+builder.Services.AddScoped<
+    IPasswordHasher<Employee>,
+    PasswordHasher<Employee>>();
 
 builder.Services.AddControllers()
     .AddJsonOptions(options =>

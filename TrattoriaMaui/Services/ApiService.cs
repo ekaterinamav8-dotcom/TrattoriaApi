@@ -7,10 +7,14 @@ namespace TrattoriaMaui.Services
     {
         private readonly HttpClient _http;
 
-        
-        private const string BaseUrl = "https://localhost:7006/api";
 
-        
+        #if ANDROID
+        private const string BaseUrl = "http://10.0.2.2:5044/api";
+        #else
+        private const string BaseUrl = "https://localhost:7006/api";
+        #endif
+
+
 
         public ApiService()
         {
@@ -92,5 +96,43 @@ namespace TrattoriaMaui.Services
         {
             throw new NotImplementedException();
         }
+
+
+        // РЕГИСТРАЦИЯ АДМИНИСТРАТОРА
+        public async Task<HttpResponseMessage> RegisterAdminAsync(
+            RegisterEmployeeRequest request)
+        {
+            return await _http.PostAsJsonAsync(
+                $"{BaseUrl}/Auth/register-admin", request);
+        }
+
+        // РЕГИСТРАЦИЯ ОФИЦИАНТА
+        public async Task<HttpResponseMessage> RegisterWaiterAsync(
+            RegisterEmployeeRequest request)
+        {
+            return await _http.PostAsJsonAsync(
+                $"{BaseUrl}/Auth/register-waiter", request);
+        }
+
+        // ВХОД АДМИНИСТРАТОРА
+        public async Task<HttpResponseMessage> LoginAdminAsync(
+            LoginEmployeeRequest request)
+        {
+            return await _http.PostAsJsonAsync(
+                $"{BaseUrl}/Auth/login-admin", request);
+        }
+
+        // ВХОД ОФИЦИАНТА
+        public async Task<HttpResponseMessage> LoginWaiterAsync(
+            LoginEmployeeRequest request)
+        {
+            return await _http.PostAsJsonAsync(
+                $"{BaseUrl}/Auth/login-waiter", request);
+        }
+
+
+
     }
+
+
 }

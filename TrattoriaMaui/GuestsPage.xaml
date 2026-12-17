@@ -22,7 +22,7 @@
                             <Button Grid.Column="1" Text="Удалить" 
                                     BackgroundColor="IndianRed" TextColor="White"
                                     Clicked="OnDeleteGuest" 
-                                    CommandParameter="{Binding GuestID}" />
+                                    CommandParameter="{Binding GuestId}" />
                         </Grid>
                     </Border>
                 </DataTemplate>

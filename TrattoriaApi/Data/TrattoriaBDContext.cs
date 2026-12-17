@@ -4,7 +4,7 @@ using System;
 using System.Collections.Generic;
 using Microsoft.EntityFrameworkCore;
 
-using TrattoriaApi.Models.Models;
+using TrattoriaApi.Models;
 namespace TrattoriaApi.Data;
 
 public partial class TrattoriaBDContext : DbContext
@@ -25,6 +25,7 @@ public partial class TrattoriaBDContext : DbContext
     public virtual DbSet<OrderItem> OrderItems { get; set; }
 
     public virtual DbSet<Table> Tables { get; set; }
+    public virtual DbSet<Employee> Employees { get; set; }
 
     protected override void OnModelCreating(ModelBuilder modelBuilder)
     {
@@ -149,6 +150,41 @@ public partial class TrattoriaBDContext : DbContext
 
             entity.Property(e => e.TableId).HasColumnName("TableID");
             entity.Property(e => e.Location).HasMaxLength(50);
+        });
+
+        modelBuilder.Entity<Employee>(entity =>
+        {
+            entity.ToTable("Employees", "dbo");
+
+            entity.HasKey(e => e.EmployeeId);
+
+            entity.HasIndex(e => e.Login).IsUnique();
+
+            entity.HasIndex(e => e.Email).IsUnique();
+
+            entity.Property(e => e.FirstName)
+                .IsRequired()
+                .HasMaxLength(50);
+
+            entity.Property(e => e.LastName)
+                .IsRequired()
+                .HasMaxLength(50);
+
+            entity.Property(e => e.Login)
+                .IsRequired()
+                .HasMaxLength(50);
+
+            entity.Property(e => e.Email)
+                .IsRequired()
+                .HasMaxLength(100);
+
+            entity.Property(e => e.PasswordHash)
+                .IsRequired()
+                .HasMaxLength(500);
+
+            entity.Property(e => e.Role)
+                .IsRequired()
+                .HasMaxLength(20);
         });
 
         OnModelCreatingPartial(modelBuilder);

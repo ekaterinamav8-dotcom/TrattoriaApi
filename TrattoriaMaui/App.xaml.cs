@@ -1,4 +1,4 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using TrattoriaMaui.Pages;
 
 namespace TrattoriaMaui
 {
@@ -9,9 +9,12 @@ namespace TrattoriaMaui
             InitializeComponent();
         }
 
-        protected override Window CreateWindow(IActivationState? activationState)
+        protected override Window CreateWindow(
+            IActivationState? activationState)
         {
-            return new Window(new AppShell());
+            return new Window(
+                new NavigationPage(new RoleSelectionPage())
+            );
         }
     }
 }

@@ -5,7 +5,7 @@ namespace TrattoriaMaui;
 public partial class GuestsPage : ContentPage
 {
     private readonly ApiService _api;
-    private List<Guest> _allGuests = new();
+    private List<TrattoriaMaui.Models.Guest> _allGuests = new();
 
     public GuestsPage(ApiService api)
     {
@@ -24,28 +24,53 @@ public partial class GuestsPage : ContentPage
         var guestsFromApi = await _api.GetGuestsAsync();
 
 
-        List<Models.Guest> guests = guestsFromApi.ToList();
+        List<TrattoriaMaui.Models.Guest> guests = guestsFromApi.ToList();
         _allGuests = guests;
 
         GuestsList.ItemsSource = (System.Collections.IEnumerable)_allGuests;
     }
 
+
     private async void OnDeleteGuest(object sender, EventArgs e)
     {
-        var button = (Button)sender;
-        var guestId = (int)button.CommandParameter;
+        if (sender is not Button button)
+            return;
 
-        bool confirm = await DisplayAlert("Удаление", "Удалить гостя и все его заказы?", "Да", "Нет");
-        if (!confirm) return;
-
-        bool ok = await _api.DeleteGuestAsync(guestId);
-        if (ok)
+        if (!int.TryParse(button.CommandParameter?.ToString(), out int guestId))
         {
-            await LoadGuestsAsync(); 
+            await DisplayAlert("Ошибка", "Не удалось определить ID гостя.", "ОК");
+            return;
         }
-        else
+
+        bool confirm = await DisplayAlert(
+            "Удаление",
+            "Удалить гостя и все его заказы?",
+            "Да",
+            "Нет");
+
+        if (!confirm)
+            return;
+
+        try
         {
-            await DisplayAlert("Ошибка", "Не удалось удалить гостя (возможно, есть активные заказы).", "ОК");
+            bool ok = await _api.DeleteGuestAsync(guestId);
+
+            if (ok)
+            {
+                await LoadGuestsAsync();
+                await DisplayAlert("Успех", "Гость удалён.", "ОК");
+            }
+            else
+            {
+                await DisplayAlert(
+                    "Ошибка",
+                    "Не удалось удалить гостя. Возможно, у него есть заказы.",
+                    "ОК");
+            }
+        }
+        catch (Exception ex)
+        {
+            await DisplayAlert("Ошибка", ex.Message, "ОК");
         }
     }
 
@@ -59,7 +84,7 @@ public partial class GuestsPage : ContentPage
             return;
         }
 
-        var filtered = new List<Guest>();
+        var filtered = new List<TrattoriaMaui.Models.Guest>();
 
         foreach (var guest in _allGuests)
         {

@@ -1,10 +1,11 @@
-﻿namespace TrattoriaMaui
+﻿using Microsoft.Extensions.DependencyInjection;
+
+namespace TrattoriaMaui
 {
-    public partial class AppShell : Shell
+    public partial class App : Application
     {
-        public AppShell()
-        {
-            InitializeComponent();
-        }
+        
+
+        
     }
 }

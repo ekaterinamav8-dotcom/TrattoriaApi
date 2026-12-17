@@ -3,7 +3,7 @@ using Microsoft.Data.SqlClient;
 using Microsoft.EntityFrameworkCore;
 using TrattoriaApi.Data;
 
-using TrattoriaApi.Models.Models;
+using TrattoriaApi.Models;
 
 namespace TrattoriaApi.Controllers
 {
